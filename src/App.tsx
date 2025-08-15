@@ -9,10 +9,32 @@ import Dashboard from "./pages/Dashboard";
 import Opportunities from "./pages/Opportunities";
 import CRM from "./pages/CRM";
 import AIAssistant from "./pages/AIAssistant";
+import Documents from "./pages/Documents";
+import Analytics from "./pages/Analytics";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import { useKeyboardShortcuts } from "./hooks/use-keyboard-shortcuts";
 
 const queryClient = new QueryClient();
+
+const AppContent = () => {
+  useKeyboardShortcuts();
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route element={<AppLayout />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/opportunities" element={<Opportunities />} />
+        <Route path="/crm" element={<CRM />} />
+        <Route path="/ai" element={<AIAssistant />} />
+        <Route path="/documents" element={<Documents />} />
+        <Route path="/analytics" element={<Analytics />} />
+      </Route>
+      <Route path="/welcome" element={<Index />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -20,19 +42,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route element={<AppLayout />}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/opportunities" element={<Opportunities />} />
-            <Route path="/crm" element={<CRM />} />
-            <Route path="/ai" element={<AIAssistant />} />
-            <Route path="/documents" element={<div className="p-6"><h1>Documents - Coming Soon</h1></div>} />
-            <Route path="/analytics" element={<div className="p-6"><h1>Analytics - Coming Soon</h1></div>} />
-          </Route>
-          <Route path="/welcome" element={<Index />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AppContent />
       </BrowserRouter>
       <ReactQueryDevtools initialIsOpen={false} />
     </TooltipProvider>

@@ -1,5 +1,10 @@
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { OpportunityOverview } from "@/components/dashboard/opportunity-overview"
 import { AIAssistantPreview } from "@/components/dashboard/ai-assistant-preview"
+import { MeetingSchedulerModal } from "@/components/modals/meeting-scheduler-modal"
+import { PipelineUpdateModal } from "@/components/modals/pipeline-update-modal"
+import { TaskDetailsModal } from "@/components/modals/task-details-modal"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { 
@@ -8,7 +13,8 @@ import {
   MessageSquare, 
   TrendingUp,
   Bell,
-  Star
+  Star,
+  ExternalLink
 } from "lucide-react"
 
 const upcomingTasks = [
@@ -60,6 +66,31 @@ const recentActivity = [
 ]
 
 export default function Dashboard() {
+  const navigate = useNavigate()
+  const [meetingModalOpen, setMeetingModalOpen] = useState(false)
+  const [pipelineModalOpen, setPipelineModalOpen] = useState(false)
+  const [taskModalOpen, setTaskModalOpen] = useState(false)
+  const [selectedTask, setSelectedTask] = useState<any>(null)
+
+  const handleTaskClick = (task: any) => {
+    setSelectedTask(task)
+    setTaskModalOpen(true)
+  }
+
+  const handleActivityClick = (activity: any) => {
+    switch (activity.type) {
+      case "opportunity":
+        navigate("/opportunities")
+        break
+      case "meeting":
+        setMeetingModalOpen(true)
+        break
+      case "ai":
+        navigate("/ai")
+        break
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-subtle">
       <main className="container mx-auto px-4 py-8 space-y-8">
@@ -92,15 +123,27 @@ export default function Dashboard() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button variant="outline" className="w-full justify-start">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={() => setMeetingModalOpen(true)}
+                >
                   <Calendar className="w-4 h-4" />
                   Schedule Investor Meeting
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={() => navigate("/ai")}
+                >
                   <MessageSquare className="w-4 h-4" />
                   Generate Follow-up Email
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={() => setPipelineModalOpen(true)}
+                >
                   <TrendingUp className="w-4 h-4" />
                   Update Pipeline Status
                 </Button>
@@ -123,7 +166,8 @@ export default function Dashboard() {
                   {upcomingTasks.map((task) => (
                     <div
                       key={task.id}
-                      className="flex items-center justify-between p-3 border rounded-lg"
+                      className="flex items-center justify-between p-3 border rounded-lg hover:bg-accent/50 transition-colors cursor-pointer"
+                      onClick={() => handleTaskClick(task)}
                     >
                       <div className="space-y-1">
                         <h4 className="font-medium text-sm">{task.title}</h4>
@@ -159,7 +203,11 @@ export default function Dashboard() {
               <CardContent>
                 <div className="space-y-3">
                   {recentActivity.map((activity) => (
-                    <div key={activity.id} className="flex items-start space-x-3">
+                    <div 
+                      key={activity.id} 
+                      className="flex items-start space-x-3 hover:bg-accent/30 p-2 rounded-lg transition-colors cursor-pointer"
+                      onClick={() => handleActivityClick(activity)}
+                    >
                       <div className={`w-2 h-2 rounded-full mt-2 ${
                         activity.type === "opportunity" ? "bg-primary" :
                         activity.type === "meeting" ? "bg-trust" :
@@ -170,6 +218,7 @@ export default function Dashboard() {
                           <span className="font-medium">{activity.action}</span>
                           {" "}
                           <span className="text-muted-foreground">{activity.target}</span>
+                          <ExternalLink className="w-3 h-3 ml-1 inline opacity-50" />
                         </p>
                         <p className="text-xs text-muted-foreground">{activity.time}</p>
                       </div>
@@ -181,6 +230,21 @@ export default function Dashboard() {
           </div>
         </div>
       </main>
+
+      {/* Modals */}
+      <MeetingSchedulerModal 
+        open={meetingModalOpen} 
+        onOpenChange={setMeetingModalOpen} 
+      />
+      <PipelineUpdateModal 
+        open={pipelineModalOpen} 
+        onOpenChange={setPipelineModalOpen} 
+      />
+      <TaskDetailsModal 
+        task={selectedTask}
+        open={taskModalOpen} 
+        onOpenChange={setTaskModalOpen} 
+      />
     </div>
   )
 }

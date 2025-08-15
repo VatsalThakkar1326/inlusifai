@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -55,6 +56,16 @@ const recentGenerations = [
 ]
 
 export function AIAssistantPreview() {
+  const navigate = useNavigate()
+
+  const handleTemplateClick = (templateId: number) => {
+    navigate(`/ai?template=${templateId}`)
+  }
+
+  const handleViewGeneration = (generationId: number) => {
+    navigate(`/ai?view=${generationId}`)
+  }
+
   return (
     <div className="space-y-6">
       {/* AI Assistant Header */}
@@ -89,7 +100,11 @@ export function AIAssistantPreview() {
                 <div className="text-xs text-muted-foreground">Time Saved</div>
               </div>
             </div>
-            <Button variant="hero" size="lg">
+            <Button 
+              variant="hero" 
+              size="lg"
+              onClick={() => navigate("/ai")}
+            >
               <Zap className="w-4 h-4" />
               Start Writing
             </Button>
@@ -108,7 +123,11 @@ export function AIAssistantPreview() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {aiTemplates.map((template) => (
-              <Card key={template.id} className="hover:shadow-card transition-all duration-200 cursor-pointer">
+              <Card 
+                key={template.id} 
+                className="hover:shadow-card transition-all duration-200 cursor-pointer"
+                onClick={() => handleTemplateClick(template.id)}
+              >
                 <CardContent className="p-4">
                   <div className="flex items-start space-x-3">
                     <div className="p-2 bg-accent rounded-lg">
@@ -169,7 +188,11 @@ export function AIAssistantPreview() {
                   >
                     {generation.status}
                   </Badge>
-                  <Button variant="ghost" size="sm">
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => handleViewGeneration(generation.id)}
+                  >
                     View
                   </Button>
                 </div>

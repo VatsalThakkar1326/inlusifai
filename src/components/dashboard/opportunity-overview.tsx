@@ -1,8 +1,13 @@
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { StatusBadge } from "@/components/ui/status-badge"
 import { MetricCard } from "@/components/ui/metric-card"
 import { Progress } from "@/components/ui/progress"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
 import { 
   Calendar, 
   Clock, 
@@ -13,6 +18,7 @@ import {
   Filter,
   Plus
 } from "lucide-react"
+import { toast } from "@/hooks/use-toast"
 
 const opportunities = [
   {
@@ -58,6 +64,34 @@ const opportunities = [
 ]
 
 export function OpportunityOverview() {
+  const navigate = useNavigate()
+  const [filterOpen, setFilterOpen] = useState(false)
+  const [filters, setFilters] = useState({
+    status: [] as string[],
+    type: [] as string[]
+  })
+
+  const handleFilterChange = (type: 'status' | 'type', value: string) => {
+    setFilters(prev => ({
+      ...prev,
+      [type]: prev[type].includes(value) 
+        ? prev[type].filter(item => item !== value)
+        : [...prev[type], value]
+    }))
+  }
+
+  const handleApplyFilters = () => {
+    toast({
+      title: "Filters Applied! 🔍",
+      description: `Showing opportunities filtered by ${filters.status.length + filters.type.length} criteria.`,
+    })
+    setFilterOpen(false)
+  }
+
+  const handleOpportunityClick = (opportunity: any) => {
+    navigate(`/opportunities?highlight=${opportunity.id}`)
+  }
+
   return (
     <div className="space-y-6">
       {/* Metrics Overview */}
@@ -97,10 +131,55 @@ export function OpportunityOverview() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             Funding Pipeline Progress
-            <Button variant="ghost" size="sm">
-              <Filter className="w-4 h-4" />
-              Filter
-            </Button>
+            <Popover open={filterOpen} onOpenChange={setFilterOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <Filter className="w-4 h-4" />
+                  Filter
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-80">
+                <div className="space-y-4">
+                  <h4 className="font-medium leading-none">Filter Options</h4>
+                  
+                  <div className="space-y-2">
+                    <Label className="text-sm font-medium">Status</Label>
+                    {["saved", "in-progress", "submitted", "won"].map((status) => (
+                      <div key={status} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`status-${status}`}
+                          checked={filters.status.includes(status)}
+                          onCheckedChange={() => handleFilterChange('status', status)}
+                        />
+                        <Label htmlFor={`status-${status}`} className="text-sm capitalize">
+                          {status.replace('-', ' ')}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label className="text-sm font-medium">Type</Label>
+                    {["Grant", "Venture Capital", "Angel", "Accelerator"].map((type) => (
+                      <div key={type} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`type-${type}`}
+                          checked={filters.type.includes(type)}
+                          onCheckedChange={() => handleFilterChange('type', type)}
+                        />
+                        <Label htmlFor={`type-${type}`} className="text-sm">
+                          {type}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <Button onClick={handleApplyFilters} className="w-full">
+                    Apply Filters
+                  </Button>
+                </div>
+              </PopoverContent>
+            </Popover>
           </CardTitle>
           <CardDescription>
             Track your funding opportunities through each stage
@@ -135,7 +214,11 @@ export function OpportunityOverview() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             Recent Opportunities
-            <Button variant="default" size="sm">
+            <Button 
+              variant="default" 
+              size="sm"
+              onClick={() => navigate("/opportunities?action=add")}
+            >
               <Plus className="w-4 h-4" />
               Add New
             </Button>
@@ -149,7 +232,8 @@ export function OpportunityOverview() {
             {opportunities.map((opportunity) => (
               <div
                 key={opportunity.id}
-                className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors"
+                className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors cursor-pointer"
+                onClick={() => handleOpportunityClick(opportunity)}
               >
                 <div className="space-y-1">
                   <div className="flex items-center space-x-3">
