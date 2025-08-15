@@ -11,6 +11,9 @@ import CRM from "./pages/CRM";
 import AIAssistant from "./pages/AIAssistant";
 import Documents from "./pages/Documents";
 import Analytics from "./pages/Analytics";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import KeyboardShortcuts from "./pages/KeyboardShortcuts";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { useKeyboardShortcuts } from "./hooks/use-keyboard-shortcuts";
@@ -29,6 +32,9 @@ const AppContent = () => {
         <Route path="/ai" element={<AIAssistant />} />
         <Route path="/documents" element={<Documents />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/shortcuts" element={<KeyboardShortcuts />} />
       </Route>
       <Route path="/welcome" element={<Index />} />
       <Route path="*" element={<NotFound />} />

@@ -110,21 +110,23 @@ export function TopNav() {
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuLabel>Sarah Johnson</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                <User className="w-4 h-4 mr-2" />
-                Profile
+              <DropdownMenuItem asChild>
+                <Link to="/profile">
+                  <User className="w-4 h-4 mr-2" />
+                  Profile
+                </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings className="w-4 h-4 mr-2" />
-                Settings
+              <DropdownMenuItem asChild>
+                <Link to="/settings">
+                  <Settings className="w-4 h-4 mr-2" />
+                  Settings
+                </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Palette className="w-4 h-4 mr-2" />
-                Theme
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Keyboard className="w-4 h-4 mr-2" />
-                Keyboard Shortcuts
+              <DropdownMenuItem asChild>
+                <Link to="/shortcuts">
+                  <Keyboard className="w-4 h-4 mr-2" />
+                  Keyboard Shortcuts
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>

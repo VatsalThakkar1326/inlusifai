@@ -39,11 +39,6 @@ const createActions = [
   { name: 'Generate Content', action: 'generate-content', icon: Plus },
 ]
 
-const recentItems = [
-  { name: 'TechStars Application', href: '/opportunities?highlight=1', type: 'opportunity' },
-  { name: 'VC Partners Meeting', href: '/crm?meeting=1', type: 'meeting' },
-  { name: 'Impact Statement', href: '/documents?view=impact-statement', type: 'document' },
-]
 
 export function CommandMenu() {
   const navigate = useNavigate()
@@ -120,24 +115,6 @@ export function CommandMenu() {
             })}
           </CommandGroup>
           
-          <CommandSeparator />
-          
-          <CommandGroup heading="Recent">
-            {recentItems.map((item, index) => (
-              <CommandItem
-                key={index}
-                value={item.href}
-                onSelect={handleSelect}
-                className="flex items-center space-x-2"
-              >
-                <Clock className="w-4 h-4" />
-                <span>{item.name}</span>
-                <span className="text-xs text-muted-foreground ml-auto capitalize">
-                  {item.type}
-                </span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
         </CommandList>
       </Command>
     </CommandDialog>

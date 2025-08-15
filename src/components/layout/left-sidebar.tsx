@@ -21,11 +21,6 @@ const savedViews = [
   { name: 'Due Soon', href: '/opportunities?view=due-soon', icon: Clock },
 ]
 
-const recentItems = [
-  { name: 'TechStars Application', href: '/opportunities?highlight=1', type: 'opportunity' },
-  { name: 'VC Partners Meeting', href: '/crm?meeting=1', type: 'meeting' },
-  { name: 'Impact Statement', href: '/documents?view=impact-statement', type: 'document' },
-]
 
 const quickLinks = [
   { name: 'Team Contacts', href: '/crm', icon: Users },
@@ -120,33 +115,6 @@ export function LeftSidebar() {
             </div>
           )}
 
-          <Separator className="my-4" />
-
-          {/* Recent Items */}
-          {!sidebarCollapsed && (
-            <div className="mb-6">
-              <h3 className="px-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                Recent
-              </h3>
-              <div className="space-y-1">
-                {recentItems.map((item, index) => (
-                  <Link
-                    key={index}
-                    to={item.href}
-                    className="flex items-center px-2 py-2 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors"
-                  >
-                    <div className="w-2 h-2 rounded-full bg-primary mr-3" />
-                    <div className="truncate">
-                      <div className="font-medium">{item.name}</div>
-                      <div className="text-xs text-muted-foreground capitalize">{item.type}</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <Separator className="my-4" />
 
           {/* Quick Links */}
           {!sidebarCollapsed && (
