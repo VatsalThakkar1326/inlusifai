@@ -347,7 +347,7 @@ export default function Opportunities() {
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  <StatusBadge status={opportunity.status} />
+                  <StatusBadge variant={opportunity.status} />
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center space-x-2">
