@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { 
   Plus,
@@ -98,12 +99,36 @@ export default function Opportunities() {
     setSort
   } = useOpportunitiesStore()
 
+  const [searchParams] = useSearchParams()
+  const view = searchParams.get('view')
   const [searchQuery, setSearchQuery] = useState(filters.search)
 
   useEffect(() => {
     // Initialize with mock data
     setOpportunities(mockOpportunities)
   }, [setOpportunities])
+
+  // Apply view-specific filters
+  useEffect(() => {
+    switch (view) {
+      case 'active':
+        setFilters({ status: ['saved', 'in-progress'] })
+        break
+      case 'due-soon':
+        setFilters({ 
+          status: [],
+          type: [],
+          search: ''
+        })
+        break
+      default:
+        // All opportunities - clear filters
+        if (view === null) {
+          setFilters({ status: [], type: [], search: '' })
+        }
+        break
+    }
+  }, [view, setFilters])
 
   // Debounced search
   useEffect(() => {
@@ -114,15 +139,27 @@ export default function Opportunities() {
   }, [searchQuery, setFilters])
 
   const filteredOpportunities = opportunities.filter(opp => {
+    // Search filter
     if (filters.search && !opp.name.toLowerCase().includes(filters.search.toLowerCase())) {
       return false
     }
+    
+    // Status filter
     if (filters.status.length > 0 && !filters.status.includes(opp.status)) {
       return false
     }
+    
+    // Type filter
     if (filters.type.length > 0 && !filters.type.includes(opp.type)) {
       return false
     }
+    
+    // View-specific filters
+    if (view === 'due-soon') {
+      // Show only opportunities due today or within 3 days
+      return opp.urgency === 'today' || opp.urgency === '3d'
+    }
+    
     return true
   })
 
@@ -151,9 +188,15 @@ export default function Opportunities() {
       <div className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 p-6">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Opportunities</h1>
+            <h1 className="text-2xl font-bold text-foreground">
+              {view === 'active' ? 'My Active Opportunities' : 
+               view === 'due-soon' ? 'Due Soon Opportunities' : 
+               'All Opportunities'}
+            </h1>
             <p className="text-muted-foreground">
-              Track and manage your funding opportunities
+              {view === 'active' ? 'Opportunities you are actively pursuing' :
+               view === 'due-soon' ? 'Opportunities with urgent deadlines' :
+               'Track and manage your funding opportunities'}
             </p>
           </div>
           <Button className="bg-gradient-brand text-primary-foreground hover:shadow-brand">
@@ -169,16 +212,20 @@ export default function Opportunities() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
-                  All Opportunities
+                  {view === 'active' ? 'My Active' : 
+                   view === 'due-soon' ? 'Due Soon' : 
+                   'All Opportunities'}
                   <ChevronDown className="w-4 h-4 ml-2" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
-                <DropdownMenuLabel>Saved Views</DropdownMenuLabel>
+                <DropdownMenuLabel>Views</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                {savedViews.map((view) => (
-                  <DropdownMenuItem key={view.id}>
-                    {view.name}
+                {savedViews.map((savedView) => (
+                  <DropdownMenuItem key={savedView.id} asChild>
+                    <a href={savedView.id === 'default' ? '/opportunities' : `/opportunities?view=${savedView.id}`}>
+                      {savedView.name}
+                    </a>
                   </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />

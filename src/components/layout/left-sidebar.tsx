@@ -61,7 +61,7 @@ export function LeftSidebar() {
           {!sidebarCollapsed && (
             <div className="mb-6">
               <h3 className="px-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                Saved Views
+                VIEW
               </h3>
               <div className="space-y-1">
                 {savedViews.map((view) => {
