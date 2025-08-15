@@ -1,27 +1,36 @@
 import { useState } from 'react'
-import { Bell, Shield, Download, Trash2, Globe, Monitor } from 'lucide-react'
+import { Bell, Shield, Download, Trash2, Globe, Monitor, Upload, RotateCcw, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
+import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { useToast } from '@/hooks/use-toast'
 import { useAppStore } from '@/store/app-store'
+import { DataExportModal } from '@/components/settings/data-export-modal'
 
 export default function Settings() {
   const { toast } = useToast()
   const { theme, setTheme } = useAppStore()
+  const [searchQuery, setSearchQuery] = useState('')
+  const [exportModalOpen, setExportModalOpen] = useState(false)
   const [settings, setSettings] = useState({
     emailNotifications: true,
     pushNotifications: false,
     weeklyDigest: true,
     securityAlerts: true,
+    marketingEmails: false,
+    projectUpdates: true,
+    dailyDigest: false,
     language: 'en',
     timezone: 'America/Los_Angeles',
     autoSave: true,
     analyticsSharing: false,
+    twoFactorAuth: false,
+    sessionTimeout: '30',
   })
 
   const handleSettingChange = (key: string, value: boolean | string) => {
@@ -33,9 +42,58 @@ export default function Settings() {
   }
 
   const handleExportData = () => {
+    setExportModalOpen(true)
+  }
+
+  const handleImportSettings = () => {
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.accept = '.json'
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0]
+      if (file) {
+        const reader = new FileReader()
+        reader.onload = (e) => {
+          try {
+            const importedSettings = JSON.parse(e.target?.result as string)
+            setSettings(prev => ({ ...prev, ...importedSettings }))
+            toast({
+              title: "Settings imported",
+              description: "Your settings have been successfully imported.",
+            })
+          } catch (error) {
+            toast({
+              title: "Import failed",
+              description: "Invalid settings file format.",
+              variant: "destructive",
+            })
+          }
+        }
+        reader.readAsText(file)
+      }
+    }
+    input.click()
+  }
+
+  const handleResetSettings = () => {
+    setSettings({
+      emailNotifications: true,
+      pushNotifications: false,
+      weeklyDigest: true,
+      securityAlerts: true,
+      marketingEmails: false,
+      projectUpdates: true,
+      dailyDigest: false,
+      language: 'en',
+      timezone: 'America/Los_Angeles',
+      autoSave: true,
+      analyticsSharing: false,
+      twoFactorAuth: false,
+      sessionTimeout: '30',
+    })
     toast({
-      title: "Data export initiated",
-      description: "You'll receive an email with your data export within 24 hours.",
+      title: "Settings reset",
+      description: "All settings have been reset to defaults.",
     })
   }
 
@@ -50,8 +108,51 @@ export default function Settings() {
   return (
     <div className="container mx-auto py-8 px-4 max-w-4xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold">Settings</h1>
-        <p className="text-muted-foreground">Manage your application preferences and account settings</p>
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h1 className="text-3xl font-bold">Settings</h1>
+            <p className="text-muted-foreground">Manage your application preferences and account settings</p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={handleImportSettings}>
+              <Upload className="w-4 h-4 mr-2" />
+              Import
+            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="outline">
+                  <RotateCcw className="w-4 h-4 mr-2" />
+                  Reset
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Reset all settings?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will reset all your settings to their default values. This action cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleResetSettings}>
+                    Reset Settings
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        </div>
+        
+        {/* Search */}
+        <div className="relative">
+          <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+          <Input
+            placeholder="Search settings..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-10"
+          />
+        </div>
       </div>
 
       <div className="space-y-6">
@@ -100,6 +201,42 @@ export default function Settings() {
                 id="weekly-digest"
                 checked={settings.weeklyDigest}
                 onCheckedChange={(checked) => handleSettingChange('weeklyDigest', checked)}
+              />
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="daily-digest">Daily Digest</Label>
+                <p className="text-sm text-muted-foreground">Get a daily summary at 9 AM</p>
+              </div>
+              <Switch
+                id="daily-digest"
+                checked={settings.dailyDigest}
+                onCheckedChange={(checked) => handleSettingChange('dailyDigest', checked)}
+              />
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="project-updates">Project Updates</Label>
+                <p className="text-sm text-muted-foreground">Notifications about project changes</p>
+              </div>
+              <Switch
+                id="project-updates"
+                checked={settings.projectUpdates}
+                onCheckedChange={(checked) => handleSettingChange('projectUpdates', checked)}
+              />
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="marketing-emails">Marketing Emails</Label>
+                <p className="text-sm text-muted-foreground">Promotional content and product updates</p>
+              </div>
+              <Switch
+                id="marketing-emails"
+                checked={settings.marketingEmails}
+                onCheckedChange={(checked) => handleSettingChange('marketingEmails', checked)}
               />
             </div>
             <Separator />
@@ -221,6 +358,37 @@ export default function Settings() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
+                <Label htmlFor="two-factor-auth">Two-Factor Authentication</Label>
+                <p className="text-sm text-muted-foreground">Add an extra layer of security to your account</p>
+              </div>
+              <Switch
+                id="two-factor-auth"
+                checked={settings.twoFactorAuth}
+                onCheckedChange={(checked) => handleSettingChange('twoFactorAuth', checked)}
+              />
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div>
+                <Label>Session Timeout</Label>
+                <p className="text-sm text-muted-foreground">Automatically log out after inactivity</p>
+              </div>
+              <Select value={settings.sessionTimeout} onValueChange={(value) => handleSettingChange('sessionTimeout', value)}>
+                <SelectTrigger className="w-32">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="15">15 minutes</SelectItem>
+                  <SelectItem value="30">30 minutes</SelectItem>
+                  <SelectItem value="60">1 hour</SelectItem>
+                  <SelectItem value="240">4 hours</SelectItem>
+                  <SelectItem value="never">Never</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div>
                 <Label htmlFor="analytics-sharing">Analytics Sharing</Label>
                 <p className="text-sm text-muted-foreground">Help improve the app by sharing usage data</p>
               </div>
@@ -274,6 +442,12 @@ export default function Settings() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Data Export Modal */}
+      <DataExportModal
+        open={exportModalOpen}
+        onOpenChange={setExportModalOpen}
+      />
     </div>
   )
 }
