@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/layout/navbar"
 import { OpportunityOverview } from "@/components/dashboard/opportunity-overview"
 import { AIAssistantPreview } from "@/components/dashboard/ai-assistant-preview"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -63,8 +62,6 @@ const recentActivity = [
 export default function Dashboard() {
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <Navbar />
-      
       <main className="container mx-auto px-4 py-8 space-y-8">
         {/* Welcome Header */}
         <div className="space-y-2">
