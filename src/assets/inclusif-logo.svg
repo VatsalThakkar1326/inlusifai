@@ -1,0 +1,10 @@
+<svg width="335" height="134" viewBox="0 0 335 134" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="335" height="134" fill="#FF6B35"/>
+<g fill="white">
+<rect x="128" y="40" width="15" height="15" transform="rotate(45 135.5 47.5)"/>
+<rect x="148" y="40" width="15" height="15" transform="rotate(45 155.5 47.5)"/>
+<rect x="128" y="60" width="15" height="15" transform="rotate(45 135.5 67.5)"/>
+<rect x="148" y="60" width="15" height="15" transform="rotate(45 155.5 67.5)"/>
+</g>
+<text x="193" y="75" fill="white" font-family="Arial, sans-serif" font-size="32" font-weight="bold">InclusifAi</text>
+</svg>
