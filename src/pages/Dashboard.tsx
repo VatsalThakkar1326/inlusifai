@@ -147,6 +147,14 @@ export default function Dashboard() {
                   <TrendingUp className="w-4 h-4" />
                   Update Pipeline Status
                 </Button>
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={() => navigate("/invite")}
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Invite funders with a pre‑filled message link
+                </Button>
               </CardContent>
             </Card>
 

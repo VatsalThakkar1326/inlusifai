@@ -16,6 +16,7 @@ import Settings from "./pages/Settings";
 import KeyboardShortcuts from "./pages/KeyboardShortcuts";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Invite from "./pages/Invite";
 import { useKeyboardShortcuts } from "./hooks/use-keyboard-shortcuts";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const AppContent = () => {
         <Route path="/profile" element={<Profile />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/shortcuts" element={<KeyboardShortcuts />} />
+        <Route path="/invite" element={<Invite />} />
       </Route>
       <Route path="/welcome" element={<Index />} />
       <Route path="*" element={<NotFound />} />
