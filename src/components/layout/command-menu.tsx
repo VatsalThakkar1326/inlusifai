@@ -40,9 +40,9 @@ const createActions = [
 ]
 
 const recentItems = [
-  { name: 'TechStars Application', href: '/opportunities/1', type: 'opportunity' },
-  { name: 'VC Partners Meeting', href: '/crm/meeting-1', type: 'meeting' },
-  { name: 'Impact Statement', href: '/documents/impact-statement', type: 'document' },
+  { name: 'TechStars Application', href: '/opportunities?highlight=1', type: 'opportunity' },
+  { name: 'VC Partners Meeting', href: '/crm?meeting=1', type: 'meeting' },
+  { name: 'Impact Statement', href: '/documents?view=impact-statement', type: 'document' },
 ]
 
 export function CommandMenu() {
