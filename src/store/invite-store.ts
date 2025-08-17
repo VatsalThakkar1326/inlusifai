@@ -51,6 +51,35 @@ const defaultFilters: InviteFilters = {
   source: []
 }
 
+// Helper functions for date serialization
+const deserializeDates = (obj: any): any => {
+  if (obj === null || obj === undefined) return obj
+  
+  if (typeof obj === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(obj)) {
+    return new Date(obj)
+  }
+  
+  if (Array.isArray(obj)) {
+    return obj.map(deserializeDates)
+  }
+  
+  if (typeof obj === 'object') {
+    const result: any = {}
+    for (const key in obj) {
+      if (key === 'createdAt' || key === 'updatedAt' || key === 'expiresAt' || 
+          key === 'invitedAt' || key === 'lastActivity' || key === 'timestamp' || 
+          key === 'from' || key === 'to') {
+        result[key] = obj[key] ? new Date(obj[key]) : obj[key]
+      } else {
+        result[key] = deserializeDates(obj[key])
+      }
+    }
+    return result
+  }
+  
+  return obj
+}
+
 export const useInviteStore = create<InviteState>()(
   persist(
     (set, get) => ({
@@ -189,7 +218,18 @@ export const useInviteStore = create<InviteState>()(
         emailTemplate: state.emailTemplate,
         funders: state.funders,
         badges: state.badges
-      })
+      }),
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          // Deserialize dates when rehydrating from localStorage
+          if (state.inviteLink) {
+            state.inviteLink = deserializeDates(state.inviteLink)
+          }
+          if (state.funders) {
+            state.funders = state.funders.map(deserializeDates)
+          }
+        }
+      }
     }
   )
 )

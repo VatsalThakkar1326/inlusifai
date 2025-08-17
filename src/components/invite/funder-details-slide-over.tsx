@@ -90,28 +90,42 @@ export function FunderDetailsSlideOver({ funder, open, onOpenChange }: FunderDet
   }
 
   const formatDate = (date: Date | string) => {
-    const dateObj = new Date(date)
-    return new Intl.DateTimeFormat('en-US', {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    }).format(dateObj)
+    try {
+      const dateObj = new Date(date)
+      if (isNaN(dateObj.getTime())) {
+        return 'Invalid date'
+      }
+      return new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(dateObj)
+    } catch (error) {
+      return 'Invalid date'
+    }
   }
 
   const formatRelativeTime = (date: Date | string) => {
-    const now = new Date()
-    const dateObj = new Date(date)
-    const diff = now.getTime() - dateObj.getTime()
-    const minutes = Math.floor(diff / 60000)
-    const hours = Math.floor(minutes / 60)
-    const days = Math.floor(hours / 24)
+    try {
+      const now = new Date()
+      const dateObj = new Date(date)
+      if (isNaN(dateObj.getTime())) {
+        return 'Unknown time'
+      }
+      const diff = now.getTime() - dateObj.getTime()
+      const minutes = Math.floor(diff / 60000)
+      const hours = Math.floor(minutes / 60)
+      const days = Math.floor(hours / 24)
 
-    if (days > 0) return `${days} day${days !== 1 ? 's' : ''} ago`
-    if (hours > 0) return `${hours} hour${hours !== 1 ? 's' : ''} ago`
-    if (minutes > 0) return `${minutes} minute${minutes !== 1 ? 's' : ''} ago`
-    return 'Just now'
+      if (days > 0) return `${days} day${days !== 1 ? 's' : ''} ago`
+      if (hours > 0) return `${hours} hour${hours !== 1 ? 's' : ''} ago`
+      if (minutes > 0) return `${minutes} minute${minutes !== 1 ? 's' : ''} ago`
+      return 'Just now'
+    } catch (error) {
+      return 'Unknown time'
+    }
   }
 
   return (
