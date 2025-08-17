@@ -89,19 +89,21 @@ export function FunderDetailsSlideOver({ funder, open, onOpenChange }: FunderDet
     })
   }
 
-  const formatDate = (date: Date) => {
+  const formatDate = (date: Date | string) => {
+    const dateObj = new Date(date)
     return new Intl.DateTimeFormat('en-US', {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
-    }).format(date)
+    }).format(dateObj)
   }
 
-  const formatRelativeTime = (date: Date) => {
+  const formatRelativeTime = (date: Date | string) => {
     const now = new Date()
-    const diff = now.getTime() - date.getTime()
+    const dateObj = new Date(date)
+    const diff = now.getTime() - dateObj.getTime()
     const minutes = Math.floor(diff / 60000)
     const hours = Math.floor(minutes / 60)
     const days = Math.floor(hours / 24)

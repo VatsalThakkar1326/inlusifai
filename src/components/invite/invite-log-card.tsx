@@ -110,13 +110,14 @@ export function InviteLogCard() {
     a.click()
   }
 
-  const formatDate = (date: Date) => {
+  const formatDate = (date: Date | string) => {
+    const dateObj = new Date(date)
     return new Intl.DateTimeFormat('en-US', {
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
-    }).format(date)
+    }).format(dateObj)
   }
 
   const isEmpty = filteredFunders.length === 0 && funders.length === 0

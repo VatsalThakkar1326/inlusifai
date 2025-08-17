@@ -80,7 +80,8 @@ export function InviteLinkCard() {
   const getExpiryValue = () => {
     if (!inviteLink?.expiresAt) return 'none'
     
-    const diff = inviteLink.expiresAt.getTime() - Date.now()
+    const expiryDate = new Date(inviteLink.expiresAt)
+    const diff = expiryDate.getTime() - Date.now()
     const days = Math.ceil(diff / (24 * 60 * 60 * 1000))
     
     if (days <= 7) return '7d'
@@ -201,7 +202,7 @@ export function InviteLinkCard() {
             </div>
             <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span>{inviteLink.clickCount} clicks • {inviteLink.signupCount} signups</span>
-              <span>Created {inviteLink.createdAt.toLocaleDateString()}</span>
+              <span>Created {new Date(inviteLink.createdAt).toLocaleDateString()}</span>
             </div>
           </div>
 
