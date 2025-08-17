@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { 
   Search, 
   Bell, 
@@ -19,6 +19,8 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Badge } from '@/components/ui/badge'
 import { useAppStore } from '@/store/app-store'
+import { useAuthStore } from '@/store/auth-store'
+import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
 const navigationItems = [
@@ -33,7 +35,19 @@ const navigationItems = [
 
 export function TopNav() {
   const location = useLocation()
+  const navigate = useNavigate()
   const { setGlobalSearchOpen, setNotificationsPanelOpen } = useAppStore()
+  const { user, logout } = useAuthStore()
+  const { toast } = useToast()
+
+  const handleLogout = () => {
+    logout()
+    toast({
+      title: 'Logged out successfully',
+      description: 'You have been signed out of your account.',
+    })
+    navigate('/login')
+  }
 
   return (
     <header className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
@@ -109,7 +123,7 @@ export function TopNav() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel>Sarah Johnson</DropdownMenuLabel>
+              <DropdownMenuLabel>{user?.name || 'User'}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link to="/profile">
@@ -130,7 +144,7 @@ export function TopNav() {
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={handleLogout}>
                 <LogOut className="w-4 h-4 mr-2" />
                 Log out
               </DropdownMenuItem>
