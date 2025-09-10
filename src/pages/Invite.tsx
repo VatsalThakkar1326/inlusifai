@@ -106,6 +106,7 @@ export default function Invite() {
             key={`${activeSection}-right`} // Re-animate when section changes
           >
             {activeSection === 'funders' && <BadgesCard />}
+            {activeSection === 'founders' && <BadgesCard />}
             {activeSection === 'funders' ? <InviteLogCard /> : <FoundersLogCard />}
           </motion.div>
         </div>
