@@ -151,14 +151,14 @@ export function InviteLogCard() {
             {/* Filters */}
             <div className="flex gap-2">
               <Select 
-                value={filters.status.join(',')} 
-                onValueChange={(value) => setFilters({ status: value ? value.split(',') : [] })}
+                value={filters.status.length === 0 ? "all" : filters.status.join(',')} 
+                onValueChange={(value) => setFilters({ status: value === "all" ? [] : value.split(',') })}
               >
                 <SelectTrigger className="w-32">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Status</SelectItem>
+                  <SelectItem value="all">All Status</SelectItem>
                   <SelectItem value="invited">Invited</SelectItem>
                   <SelectItem value="opened">Opened</SelectItem>
                   <SelectItem value="signed_up">Signed Up</SelectItem>
@@ -166,14 +166,14 @@ export function InviteLogCard() {
               </Select>
 
               <Select 
-                value={filters.source.join(',')} 
-                onValueChange={(value) => setFilters({ source: value ? value.split(',') : [] })}
+                value={filters.source.length === 0 ? "all" : filters.source.join(',')} 
+                onValueChange={(value) => setFilters({ source: value === "all" ? [] : value.split(',') })}
               >
                 <SelectTrigger className="w-32">
                   <SelectValue placeholder="Source" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Sources</SelectItem>
+                  <SelectItem value="all">All Sources</SelectItem>
                   <SelectItem value="email">Email</SelectItem>
                   <SelectItem value="whatsapp">WhatsApp</SelectItem>
                   <SelectItem value="other">Other</SelectItem>
