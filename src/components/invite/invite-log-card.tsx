@@ -111,20 +111,13 @@ export function InviteLogCard() {
   }
 
   const formatDate = (date: Date | string) => {
-    try {
-      const dateObj = new Date(date)
-      if (isNaN(dateObj.getTime())) {
-        return '—'
-      }
-      return new Intl.DateTimeFormat('en-US', {
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      }).format(dateObj)
-    } catch (error) {
-      return '—'
-    }
+    const dateObj = new Date(date)
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(dateObj)
   }
 
   const isEmpty = filteredFunders.length === 0 && funders.length === 0

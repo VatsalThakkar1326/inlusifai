@@ -80,18 +80,13 @@ export function InviteLinkCard() {
   const getExpiryValue = () => {
     if (!inviteLink?.expiresAt) return 'none'
     
-    try {
-      const expiryDate = new Date(inviteLink.expiresAt)
-      if (isNaN(expiryDate.getTime())) return 'none'
-      const diff = expiryDate.getTime() - Date.now()
-      const days = Math.ceil(diff / (24 * 60 * 60 * 1000))
-      
-      if (days <= 7) return '7d'
-      if (days <= 30) return '30d'
-      return 'custom'
-    } catch (error) {
-      return 'none'
-    }
+    const expiryDate = new Date(inviteLink.expiresAt)
+    const diff = expiryDate.getTime() - Date.now()
+    const days = Math.ceil(diff / (24 * 60 * 60 * 1000))
+    
+    if (days <= 7) return '7d'
+    if (days <= 30) return '30d'
+    return 'custom'
   }
 
   // Show skeleton on first load
@@ -207,14 +202,7 @@ export function InviteLinkCard() {
             </div>
             <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span>{inviteLink.clickCount} clicks • {inviteLink.signupCount} signups</span>
-              <span>Created {(() => {
-                try {
-                  const date = new Date(inviteLink.createdAt)
-                  return isNaN(date.getTime()) ? 'Unknown' : date.toLocaleDateString()
-                } catch {
-                  return 'Unknown'
-                }
-              })()}</span>
+              <span>Created {new Date(inviteLink.createdAt).toLocaleDateString()}</span>
             </div>
           </div>
 
