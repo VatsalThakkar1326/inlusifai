@@ -10,15 +10,15 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Core backgrounds - Dark navy theme matching logo */
-    --background: 225 47% 17%; /* Dark navy blue #1a1f3a */
+    --background: 233 81% 10%; /* Dark navy blue #050a30 */
     --foreground: 0 0% 95%; /* Light text on dark background */
 
     /* Card system */
-    --card: 225 47% 20%; /* Slightly lighter navy for cards */
+    --card: 233 81% 13%; /* Slightly lighter navy for cards */
     --card-foreground: 0 0% 95%;
 
     /* Popover system */
-    --popover: 225 47% 20%;
+    --popover: 233 81% 13%;
     --popover-foreground: 0 0% 95%;
 
     /* Brand colors - InclusifAI Orange from logo */
@@ -28,7 +28,7 @@ All colors MUST be HSL.
     --primary-dark: 24 100% 40%;
 
     /* Professional secondary colors */
-    --secondary: 225 47% 25%;
+    --secondary: 233 81% 16%;
     --secondary-foreground: 0 0% 95%;
 
     --trust: 200 95% 47%; /* Professional blue for trust */
@@ -44,21 +44,21 @@ All colors MUST be HSL.
     --destructive-foreground: 0 0% 100%;
 
     /* Neutral system */
-    --muted: 225 47% 25%;
+    --muted: 233 81% 16%;
     --muted-foreground: 0 0% 70%;
 
-    --accent: 225 47% 25%;
+    --accent: 233 81% 16%;
     --accent-foreground: 0 0% 95%;
 
     /* Form elements */
-    --border: 225 47% 30%;
-    --input: 225 47% 25%;
+    --border: 233 81% 20%;
+    --input: 233 81% 16%;
     --ring: 24 100% 50%;
 
     /* Gradients */
     --gradient-brand: linear-gradient(135deg, hsl(24 100% 50%), hsl(24 100% 60%));
     --gradient-trust: linear-gradient(135deg, hsl(200 95% 47%), hsl(200 95% 57%));
-    --gradient-subtle: linear-gradient(180deg, hsl(225 47% 17%), hsl(225 47% 20%));
+    --gradient-subtle: linear-gradient(180deg, hsl(233 81% 10%), hsl(233 81% 13%));
 
     /* Shadows */
     --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.3), 0 1px 2px -1px hsl(0 0% 0% / 0.3);
@@ -74,53 +74,53 @@ All colors MUST be HSL.
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     /* Sidebar */
-    --sidebar-background: 225 47% 15%; /* Even darker for sidebar */
+    --sidebar-background: 233 81% 8%; /* Even darker for sidebar */
     --sidebar-foreground: 0 0% 95%;
     --sidebar-primary: 24 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 47% 25%;
+    --sidebar-accent: 233 81% 16%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 225 47% 30%;
+    --sidebar-border: 233 81% 20%;
     --sidebar-ring: 24 100% 50%;
   }
 
   .dark {
     /* Dark mode uses the same colors as our main theme now */
-    --background: 225 47% 17%;
+    --background: 233 81% 10%;
     --foreground: 0 0% 95%;
 
-    --card: 225 47% 20%;
+    --card: 233 81% 13%;
     --card-foreground: 0 0% 95%;
 
-    --popover: 225 47% 20%;
+    --popover: 233 81% 13%;
     --popover-foreground: 0 0% 95%;
 
     --primary: 24 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 225 47% 25%;
+    --secondary: 233 81% 16%;
     --secondary-foreground: 0 0% 95%;
 
-    --muted: 225 47% 25%;
+    --muted: 233 81% 16%;
     --muted-foreground: 0 0% 70%;
 
-    --accent: 225 47% 25%;
+    --accent: 233 81% 16%;
     --accent-foreground: 0 0% 95%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 225 47% 30%;
-    --input: 225 47% 25%;
+    --border: 233 81% 20%;
+    --input: 233 81% 16%;
     --ring: 24 100% 50%;
     
-    --sidebar-background: 225 47% 15%;
+    --sidebar-background: 233 81% 8%;
     --sidebar-foreground: 0 0% 95%;
     --sidebar-primary: 24 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 47% 25%;
+    --sidebar-accent: 233 81% 16%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 225 47% 30%;
+    --sidebar-border: 233 81% 20%;
     --sidebar-ring: 24 100% 50%;
   }
 }
