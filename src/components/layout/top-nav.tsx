@@ -30,6 +30,7 @@ const navigationItems = [
   { name: 'AI Assistant', href: '/ai', shortcut: 'g a' },
   { name: 'Documents', href: '/documents', shortcut: 'g f' },
   { name: 'Analytics', href: '/analytics', shortcut: 'g n' },
+  { name: 'Resources', href: '/resources', shortcut: 'g r' },
   { name: 'Invite', href: '/invite', shortcut: 'g i' },
 ]
 

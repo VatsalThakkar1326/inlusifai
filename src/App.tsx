@@ -13,6 +13,7 @@ import CRM from "./pages/CRM";
 import AIAssistant from "./pages/AIAssistant";
 import Documents from "./pages/Documents";
 import Analytics from "./pages/Analytics";
+import Resources from "./pages/Resources";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import KeyboardShortcuts from "./pages/KeyboardShortcuts";
@@ -44,6 +45,7 @@ const AppContent = () => {
         <Route path="/ai" element={<AIAssistant />} />
         <Route path="/documents" element={<Documents />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/resources" element={<Resources />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/shortcuts" element={<KeyboardShortcuts />} />
