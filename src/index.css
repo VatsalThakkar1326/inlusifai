@@ -131,6 +131,8 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: linear-gradient(180deg, hsl(233 81% 10%), hsl(0 0% 0%));
+    min-height: 100vh;
   }
 }
