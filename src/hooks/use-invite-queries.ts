@@ -57,6 +57,25 @@ export function useInviteQueries() {
     }
   })
 
+  // Regenerate founders invite link
+  const regenerateFoundersLink = useMutation({
+    mutationFn: async () => {
+      await delay(Math.random() * 300 + 400)
+      return true
+    },
+    onMutate: () => {
+      const currentLink = store.foundersInviteLink
+      store.regenerateFoundersInviteLink()
+      return { previousLink: currentLink }
+    },
+    onError: (_, __, context) => {
+      // Revert on error
+      if (context?.previousLink) {
+        useInviteStore.setState({ foundersInviteLink: context.previousLink })
+      }
+    }
+  })
+
   // Update link settings
   const updateLinkSettings = useMutation({
     mutationFn: async (settings: any) => {
@@ -111,6 +130,7 @@ export function useInviteQueries() {
     initializeData,
     createLink,
     regenerateLink,
+    regenerateFoundersLink,
     updateLinkSettings,
     updateFunderStatus,
     addFunder,

@@ -3,6 +3,9 @@ export interface TokenValues {
   StartupName: string
   ShortPitch: string
   InviteLink: string
+  recipientEmail?: string
+  recipientName?: string
+  companyName?: string
 }
 
 export function resolveTokens(text: string, values: Partial<TokenValues>): string {

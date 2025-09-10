@@ -32,6 +32,18 @@ export interface FunderEntry {
   timeline: TimelineEvent[]
 }
 
+export interface FounderEntry {
+  id: string
+  name: string
+  email: string
+  status: 'invited' | 'opened' | 'signed_up'
+  source: 'email' | 'whatsapp' | 'other'
+  invitedAt: Date
+  lastActivity: Date
+  notes: string
+  timeline: TimelineEvent[]
+}
+
 export interface TimelineEvent {
   id: string
   type: 'invitation_created' | 'email_copied' | 'link_opened' | 'signup_completed'

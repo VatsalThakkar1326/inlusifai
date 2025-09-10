@@ -1,9 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { InviteLinkCard } from '@/components/invite/invite-link-card'
 import { EmailComposerCard } from '@/components/invite/email-composer-card'
 import { BadgesCard } from '@/components/invite/badges-card'
 import { InviteLogCard } from '@/components/invite/invite-log-card'
+import { FoundersLinkCard } from '@/components/invite/founders/founders-link-card'
+import { FoundersEmailComposerCard } from '@/components/invite/founders/founders-email-composer-card'
+import { FoundersLogCard } from '@/components/invite/founders/founders-log-card'
+import { InviteSectionToggle } from '@/components/invite/invite-section-toggle'
 import { Button } from '@/components/ui/button'
 import { useInviteStore } from '@/store/invite-store'
 import { useInviteQueries } from '@/hooks/use-invite-queries'
@@ -11,8 +15,9 @@ import { Copy, Mail, Activity } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export default function Invite() {
-  const { inviteLink, emailTemplate } = useInviteStore()
+  const { inviteLink, foundersInviteLink, emailTemplate, foundersEmailTemplate } = useInviteStore()
   const { initializeData, copyToClipboard } = useInviteQueries()
+  const [activeSection, setActiveSection] = useState<'funders' | 'founders'>('funders')
 
   // Initialize data on first load
   useEffect(() => {
@@ -20,15 +25,27 @@ export default function Invite() {
   }, [])
 
   const handleQuickCopyLink = () => {
-    if (inviteLink) {
-      copyToClipboard.mutate(inviteLink.url)
+    const currentLink = activeSection === 'funders' ? inviteLink : foundersInviteLink
+    if (currentLink) {
+      copyToClipboard.mutate(currentLink.url)
     }
   }
 
   const handleQuickCopyEmail = () => {
+    const currentTemplate = activeSection === 'funders' ? emailTemplate : foundersEmailTemplate
     // This would resolve tokens and copy the full email
-    const resolvedEmail = `Subject: ${emailTemplate.subject}\n\n${emailTemplate.message}`
+    const resolvedEmail = `Subject: ${currentTemplate.subject}\n\n${currentTemplate.message}`
     copyToClipboard.mutate(resolvedEmail)
+  }
+
+  const getCurrentTitle = () => {
+    return activeSection === 'funders' ? 'Invite Funders' : 'Invite Founders'
+  }
+
+  const getCurrentDescription = () => {
+    return activeSection === 'funders' 
+      ? 'Generate shareable links, compose personalized outreach emails, and track your investor network growth.'
+      : 'Create compelling invitations for potential co-founders and build your founding team.'
   }
 
   return (
@@ -43,12 +60,18 @@ export default function Invite() {
         >
           <div>
             <h1 className="text-3xl font-bold text-foreground">
-              Invite Funders
+              {getCurrentTitle()}
             </h1>
             <p className="text-muted-foreground mt-2">
-              Generate shareable links, compose personalized outreach emails, and track your investor network growth.
+              {getCurrentDescription()}
             </p>
           </div>
+          
+          {/* Section Toggle */}
+          <InviteSectionToggle 
+            activeSection={activeSection}
+            onSectionChange={setActiveSection}
+          />
         </motion.div>
 
         {/* Main Content Grid */}
@@ -59,9 +82,19 @@ export default function Invite() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
+            key={activeSection} // Re-animate when section changes
           >
-            <InviteLinkCard />
-            <EmailComposerCard />
+            {activeSection === 'funders' ? (
+              <>
+                <InviteLinkCard />
+                <EmailComposerCard />
+              </>
+            ) : (
+              <>
+                <FoundersLinkCard />
+                <FoundersEmailComposerCard />
+              </>
+            )}
           </motion.div>
 
           {/* Right Column - Badges & Invite Log */}
@@ -70,9 +103,10 @@ export default function Invite() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.2 }}
+            key={`${activeSection}-right`} // Re-animate when section changes
           >
-            <BadgesCard />
-            <InviteLogCard />
+            {activeSection === 'funders' && <BadgesCard />}
+            {activeSection === 'funders' ? <InviteLogCard /> : <FoundersLogCard />}
           </motion.div>
         </div>
 
@@ -83,7 +117,7 @@ export default function Invite() {
               variant="outline"
               size="sm"
               onClick={handleQuickCopyLink}
-              disabled={!inviteLink || copyToClipboard.isPending}
+              disabled={(!inviteLink && !foundersInviteLink) || copyToClipboard.isPending}
               className="flex-1"
             >
               <Copy className="w-4 h-4 mr-2" />
@@ -105,7 +139,7 @@ export default function Invite() {
               asChild
               className="flex-1"
             >
-              <a href="#invite-log">
+              <a href={activeSection === 'funders' ? "#invite-log" : "#founders-log"}>
                 <Activity className="w-4 h-4 mr-2" />
                 View Log
               </a>
