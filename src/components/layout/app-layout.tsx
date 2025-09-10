@@ -14,7 +14,7 @@ export function AppLayout() {
   const { sidebarCollapsed } = useAppStore()
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* Top Navigation */}
       <TopNav />
       
